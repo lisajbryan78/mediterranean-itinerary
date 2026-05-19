@@ -1,0 +1,693 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f766e">
+  <meta name="description" content="Offline Mediterranean cruise itinerary app for Rome, Royal Caribbean cruise, and Athens.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Cruise Itinerary">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <title>Mediterranean Cruise Travel Plans</title>
+  <style>
+:root{--bg:#f7f4ef;--card:#fff;--ink:#1e293b;--muted:#64748b;--accent:#0f766e;--accent2:#d97706;--line:#e6dfd4;--shadow:0 18px 40px rgba(15,23,42,.12);--safe-bottom:env(safe-area-inset-bottom)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:linear-gradient(135deg,#f7f4ef,#e9f7f5);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;line-height:1.55}
+a{color:var(--accent);font-weight:700}.top{padding:34px 18px 20px;text-align:center;background:radial-gradient(circle at top,rgba(15,118,110,.18),transparent 55%)}.top h1{margin:0;font-size:clamp(2rem,7vw,4.25rem);letter-spacing:-.05em;line-height:1}.top p{margin:12px auto 0;color:var(--muted);max-width:780px}.install-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}.install-btn,.secondary-btn{border:0;border-radius:999px;padding:12px 18px;font-weight:800;cursor:pointer}.install-btn{background:var(--accent);color:white}.secondary-btn{background:#334155;color:white}#installHelp{display:none;margin:12px auto 0;max-width:760px;background:#fff7ed;border:1px solid #fed7aa;border-radius:18px;padding:12px;color:#7c2d12;text-align:left}.bar{position:sticky;top:0;z-index:50;background:rgba(247,244,239,.92);backdrop-filter:blur(14px);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 14px}.bar-inner{max-width:1220px;margin:auto;display:flex;gap:10px;align-items:center}.search{flex:1;border:1px solid var(--line);border-radius:999px;background:white;padding:12px 14px;font-size:16px}.wrap{max-width:1220px;margin:22px auto 90px;display:grid;grid-template-columns:310px minmax(0,1fr);gap:20px;padding:0 14px}.side{position:sticky;top:74px;align-self:start;max-height:calc(100vh - 90px);overflow:auto;background:rgba(255,255,255,.86);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);padding:16px}.side h3{margin:0 0 12px}.day-tab{width:100%;display:flex;gap:10px;align-items:flex-start;text-align:left;background:transparent;border:0;border-bottom:1px solid rgba(230,223,212,.7);padding:11px 8px;border-radius:14px;cursor:pointer;color:var(--ink)}.day-tab:hover,.day-tab.active{background:#e9f7f5}.checklist{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}.checklist label{display:block;padding:7px 0;font-size:.94rem}.content{display:grid;gap:18px}.card{background:var(--card);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);padding:20px;overflow:hidden}.card-head{display:flex;gap:15px;border-bottom:1px solid var(--line);padding-bottom:14px}.date-icon{width:54px;height:54px;display:grid;place-items:center;border-radius:18px;background:#e9f7f5;font-size:1.8rem;flex:0 0 auto}.category{font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:.08em;font-size:.75rem}h2{margin:2px 0 8px;font-size:clamp(1.25rem,3.6vw,2rem);line-height:1.15}.pills{display:flex;flex-wrap:wrap;gap:8px}.pill{background:#fff7ed;color:#7c2d12;border-radius:999px;padding:6px 10px;font-size:.84rem}.card-body{padding-top:14px}.card-body p{margin:0 0 13px;white-space:normal}.bulletline{padding-left:4px}.card-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}.small-btn{border:1px solid var(--line);border-radius:999px;padding:8px 12px;background:#f8fafc;cursor:pointer}.fab-nav{display:none;position:fixed;left:12px;right:12px;bottom:calc(10px + var(--safe-bottom));z-index:60;background:#0f766e;color:white;border-radius:24px;box-shadow:var(--shadow);padding:10px;gap:8px;align-items:center;justify-content:space-between}.fab-nav button{background:rgba(255,255,255,.18);color:white;border:0;border-radius:18px;padding:10px 12px;font-weight:800}.hidden{display:none!important}#noResults{display:none;text-align:center;color:var(--muted);padding:30px}.toast{position:fixed;bottom:calc(80px + var(--safe-bottom));left:50%;transform:translateX(-50%);background:#0f172a;color:white;border-radius:999px;padding:10px 14px;opacity:0;pointer-events:none;transition:.25s;z-index:80}.toast.show{opacity:1}@media(max-width:880px){.wrap{grid-template-columns:1fr}.side{position:relative;top:auto;max-height:none}.fab-nav{display:flex}.bar-inner{flex-wrap:wrap}.secondary-btn{display:none}}@media print{.bar,.side,.install-row,.card-actions,.fab-nav,.toast{display:none!important}body{background:white}.wrap{display:block;margin:0;padding:0}.card{box-shadow:none;border:1px solid #ccc;break-inside:avoid;margin-bottom:14px}}
+  </style>
+</head>
+<body>
+<header class="top">
+  <h1>Mediterranean Cruise Travel Plans</h1>
+  <p>May 20 – June 5, 2026 | Rome • Mediterranean Cruise • Athens · Offline-ready itinerary mini app</p>
+  <div class="install-row">
+    <button class="install-btn" id="installBtn">Install App</button>
+    <button class="secondary-btn" onclick="window.print()">Print Itinerary</button>
+    <button class="secondary-btn" onclick="resetChecklist()">Reset Checklist</button>
+  </div>
+  <div id="installHelp"><strong>Install note:</strong> If the Install button does not appear, this package must be opened from a secure web address (HTTPS), such as GitHub Pages, Netlify, or another website host. Chrome usually will not install a PWA from a file opened directly from Downloads.</div>
+</header>
+<div class="bar"><div class="bar-inner"><input id="search" class="search" placeholder="Search flights, hotels, tours, restaurants, confirmations..."><button class="install-btn" onclick="showAll()">Show All</button></div></div>
+<main class="wrap">
+  <aside class="side"><h3>Trip Days</h3><nav id="nav"><button class="day-tab" data-target="day-1-may-20-2026-sioux-city-to-chicago"><span>✈️</span><span>May 20, 2026 – Sioux City to Chicago</span></button><button class="day-tab" data-target="day-2-may-21-2026-chicago-to-rome"><span>✈️</span><span>May 21, 2026 – Chicago to Rome</span></button><button class="day-tab" data-target="day-3-may-22-2026-arrival-in-rome"><span>✈️</span><span>May 22, 2026 – Arrival in Rome</span></button><button class="day-tab" data-target="day-4-may-23-2026-rome-in-a-day-tour"><span>🏨</span><span>May 23, 2026 – Rome in a Day Tour</span></button><button class="day-tab" data-target="day-5-may-24-2026-catacombs-capuchin-crypts-tour"><span>🏨</span><span>May 24, 2026 – Catacombs &amp; Capuchin Crypts Tour</span></button><button class="day-tab" data-target="day-6-may-25-2026-cruise-embarkation-day-day-1-of-cruise"><span>🏨</span><span>May 25, 2026 – Cruise Embarkation Day (Day 1 of Cruise)</span></button><button class="day-tab" data-target="day-7-may-26-2026-naples-italy-day-2-of-cruise"><span>🚢</span><span>May 26, 2026 – Naples, Italy (Day 2 of Cruise)</span></button><button class="day-tab" data-target="day-8-may-27-2026-sicily-messina-italy-day-3-of-cruise"><span>🚢</span><span>May 27, 2026 – Sicily (Messina, Italy) (Day 3 of Cruise)</span></button><button class="day-tab" data-target="day-9-may-30-2026-cruising-day-4-of-cruise"><span>🚢</span><span>May 30, 2026-Cruising (Day 4 of Cruise)</span></button><button class="day-tab" data-target="day-10-may-29-2026-santorini-greece-day-5-of-cruise"><span>🚢</span><span>May 29, 2026 – Santorini, Greece (Day 5 of Cruise)</span></button><button class="day-tab" data-target="day-11-may-30-2026-ephesus-kusadasi-turkey-day-6-of-cruise"><span>🚢</span><span>May 30, 2026 – Ephesus (Kusadasi, Turkey) (Day 6 of Cruise)</span></button><button class="day-tab" data-target="day-12-may-31-2026-mykonos-greece"><span>🇬🇷</span><span>May 31, 2026 – Mykonos, Greece</span></button><button class="day-tab" data-target="day-13-june-1-2026-athens-arrival"><span>🚢</span><span>June 1, 2026 – Athens Arrival</span></button><button class="day-tab" data-target="day-14-june-2-2026-delphi-arachova-day-trip"><span>🏛️</span><span>June 2, 2026 – Delphi &amp; Arachova Day Trip</span></button><button class="day-tab" data-target="day-15-june-3-2026-acropolis-parthenon-tour"><span>🏛️</span><span>June 3, 2026 – Acropolis &amp; Parthenon Tour</span></button><button class="day-tab" data-target="day-16-june-4-2026-athens-to-chicago"><span>✈️</span><span>June 4, 2026 – Athens to Chicago</span></button><button class="day-tab" data-target="day-17-june-6-2026-chicago-to-sioux-city"><span>✈️</span><span>June 6, 2026 – Chicago to Sioux City</span></button></nav><div class="checklist"><h3>Packing Checklist</h3><label><input type="checkbox" data-item="Passports"> Passports</label><label><input type="checkbox" data-item="Flight confirmations"> Flight confirmations</label><label><input type="checkbox" data-item="Cruise documents"> Cruise documents</label><label><input type="checkbox" data-item="Hotel confirmations"> Hotel confirmations</label><label><input type="checkbox" data-item="Travel insurance"> Travel insurance</label><label><input type="checkbox" data-item="Comfortable walking shoes"> Comfortable walking shoes</label><label><input type="checkbox" data-item="Dressy cruise outfit"> Dressy cruise outfit</label><label><input type="checkbox" data-item="Lightweight layers"> Lightweight layers</label><label><input type="checkbox" data-item="Modest attire for religious sites"> Modest attire for religious sites</label><label><input type="checkbox" data-item="Swimsuit"> Swimsuit</label><label><input type="checkbox" data-item="Sunscreen"> Sunscreen</label><label><input type="checkbox" data-item="Sunglasses"> Sunglasses</label><label><input type="checkbox" data-item="Chargers/adapters"> Chargers/adapters</label><label><input type="checkbox" data-item="Medications"> Medications</label><label><input type="checkbox" data-item="Reusable water bottle"> Reusable water bottle</label><label><input type="checkbox" data-item="Day bag/backpack"> Day bag/backpack</label></div></aside>
+  <section class="content" id="content">
+    <article id="day-1-may-20-2026-sioux-city-to-chicago" class="card itinerary-card" data-category="Travel" data-search="may 20, 2026 – sioux city to chicago united airlines – flight 6067
+confirmation: e216fc
+expedia itinerary: 73434802745865
+seats: 12d, 12c
+class: economy / coach (q)
+
+departure:
+12:55 pm – sioux gateway airport (sux)
+sioux city, iowa
+
+arrival:
+2:40 pm – o&#x27;hare international airport (ord)
+chicago, illinois – terminal 2
+
+flight duration: 1 hour 45 minutes
+
+recommended plan:
+• arrive at sux by approximately 11:15 am
+• keep passports and rome flight information accessible
+• overnight in chicago before rome departure next day check into wyndam at chicago o’hare 📍 address: 1450 e touhy avenue des plaines, il 60018 📞 phone: +1 (888) 595-9874 local: +1 (847) 296-8866 helpful details for your itinerary: about 2 miles from ord airport free airport shuttle service near allstate arena and rosemont area 24-hour front desk there’s a longhorn steakhouse within walking distance.">
+      <div class="card-head">
+        <div class="date-icon">✈️</div>
+        <div>
+          <div class="category">Travel</div>
+          <h2>May 20, 2026 – Sioux City to Chicago</h2>
+          <div class="pills"><span class="pill"><b>Duration</b> 1 hour 45 minutes</span><span class="pill"><b>Departure</b> 12:55 PM – Sioux Gateway Airport (SUX)</span><span class="pill"><b>Arrival</b> 2:40 PM – O&#x27;Hare International Airport (ORD)</span><span class="pill"><b>Phone</b> +1 (888) 595-9874</span><span class="pill"><b>Address</b> 1450 E Touhy Avenue</span></div>
+        </div>
+      </div>
+      <div class="card-body"><p>United Airlines – Flight 6067<br>Confirmation: E216FC<br>Expedia Itinerary: <a href="tel:">73434802745865</a><br>Seats: 12D, 12C<br>Class: Economy / Coach (Q)<br><br>Departure:<br>12:55 PM – Sioux Gateway Airport (SUX)<br>Sioux City, Iowa<br><br>Arrival:<br>2:40 PM – O&#x27;Hare International Airport (ORD)<br>Chicago, Illinois – Terminal 2<br><br>Flight Duration: 1 hour 45 minutes<br><br>Recommended Plan:<br>• Arrive at SUX by approximately 11:15 AM<br>• Keep passports and Rome flight information accessible<br>• Overnight in Chicago before Rome departure next day</p><p>Check into Wyndam at Chicago O’Hare</p><p>📍 Address:</p><p>1450 E Touhy Avenue</p><p>Des Plaines, IL 60018</p><p>📞 Phone:</p><p><a href="tel:+">+1 (888) 595-9874</a></p><p>Local: <a href="tel:+">+1 (847) 296-8866</a></p><p>Helpful details for your itinerary:</p><p>About 2 miles from ORD Airport</p><p>Free airport shuttle service</p><p>Near Allstate Arena and Rosemont area</p><p>24-hour front desk</p><p>There’s a Longhorn Steakhouse within walking distance.</p></div>
+      <div class="card-actions">
+        <button class="small-btn" onclick="copySection('day-1-may-20-2026-sioux-city-to-chicago')">Copy day</button>
+        <button class="small-btn" onclick="printSection('day-1-may-20-2026-sioux-city-to-chicago')">Print day</button>
+      </div>
+    </article>
+    <article id="day-2-may-21-2026-chicago-to-rome" class="card itinerary-card" data-category="Travel" data-search="may 21, 2026 – chicago to rome united airlines – flight ua970
+confirmation codes:
+• united: inn1rc
+• capital one travel: h-n-d8gt31
+
+departure:
+3:50 pm – o&#x27;hare international airport (ord)
+
+arrival:
+7:55 am (may 22) – rome fiumicino airport (fco)
+
+flight duration: 9 hours 5 minutes (nonstop)
+
+total cost: $2,638.98
+
+tips:
+• arrive at ord at least 3 hours before international departure
+• keep passports, medications, chargers, and valuables in carry-on
+• bring neck pillow and compression socks for overnight flight">
+      <div class="card-head">
+        <div class="date-icon">✈️</div>
+        <div>
+          <div class="category">Travel</div>
+          <h2>May 21, 2026 – Chicago to Rome</h2>
+          <div class="pills"><span class="pill"><b>Duration</b> 9 hours 5 minutes (Nonstop)</span><span class="pill"><b>Departure</b> 3:50 PM – O&#x27;Hare International Airport (ORD)</span><span class="pill"><b>Arrival</b> 7:55 AM (May 22) – Rome Fiumicino Airport (FCO)</span></div>
+        </div>
+      </div>
+      <div class="card-body"><p>United Airlines – Flight UA970<br>Confirmation Codes:<br>• United: INN1RC<br>• Capital One Travel: H-N-D8GT31<br><br>Departure:<br>3:50 PM – O&#x27;Hare International Airport (ORD)<br><br>Arrival:<br>7:55 AM (May 22) – Rome Fiumicino Airport (FCO)<br><br>Flight Duration: 9 hours 5 minutes (Nonstop)<br><br>Total Cost: $2,638.98<br><br>Tips:<br>• Arrive at ORD at least 3 hours before international departure<br>• Keep passports, medications, chargers, and valuables in carry-on<br>• Bring neck pillow and compression socks for overnight flight</p></div>
+      <div class="card-actions">
+        <button class="small-btn" onclick="copySection('day-2-may-21-2026-chicago-to-rome')">Copy day</button>
+        <button class="small-btn" onclick="printSection('day-2-may-21-2026-chicago-to-rome')">Print day</button>
+      </div>
+    </article>
+    <article id="day-3-may-22-2026-arrival-in-rome" class="card itinerary-card" data-category="Travel" data-search="may 22, 2026 – arrival in rome hotel:
+hearth hotel
+via santamaura 2
+00192 rome, italy
+phone: +39 06 39375373 how ees works at fco passport control the pre-registration kiosks: before you reach the actual border police booths or e-gates, you will see a row of dedicated digital ees self-service kiosks. scan and register: at the kiosk, you will scan your biometric passport. if it is your first time entering europe since the system went live, the machine will take a digital photo of your face and scan your fingerprints. proceed to the gate: once the kiosk successfully validates your data (usually showing a green checkmark), you will be directed straight into the electronic passport control lanes (e-gates). final match: at the e-gate, you will scan your passport one more time to match your live face and prints to the data you just entered at the kiosk, allowing you to pass through. [1, 2, 3, 4, 5] key tips for a smooth process press firmly: travelers at fco frequently report that the fingerprint scanners require you to press down very firmly to register properly. if the machine fails to read your prints, you will be redirected to a slower, manual line. no more stamps: the ees has completely replaced physical ink passport stamps. your arrival date is now tracked 100% digitally to monitor the 90-day schengen tourist limit. airport flexibility: under eu rules, if the airport experiences massive queues, border authorities are legally permitted to temporarily pause the kiosk registration step and wave travelers through manual passport checks to keep lines moving. if the kiosks are roped off when you land, simply follow airport staff instructions directly to the officers. [1, 2, 3, 4, 5, 6, 7, 8] take a white official taxi from the airport to the hearth hotel
+
+check-in begins: 2:00 pm
+24-hour reception available
+
+airport transfer:
+text/call hotel if needed regarding delays.
+hotel-arranged transfer recommended.
+
+transfer rates:
+• 1–2 people: €77 daytime / €87 nighttime
+• mercedes vehicle with luggage included
+
+recommended timeline:
+• 7:55 am – land at fco
+• 8:00–9:00 am – immigration &amp; baggage claim
+• 9:00–10:00 am – transfer to hotel
+• if room unavailable, leave luggage at reception
+
+tips:
+• stay hydrated after overnight flight
+• keep first day light and flexible
+• vatican museums are steps from hotel lunch options 🍕 best quick roman pizza forno feliziani pizza restaurant 📍 via candia, 61 🚶 ~3–5 minute walk roman-style pizza by the slice great for: quick lunch cheap dinner grab-and-go snacks excellent first-day/easy-tour-day option. 🥪 best sandwich shops 200 gradi sandwich shop famous roman panini shop near vatican entrance area fresh ingredients + fast service great before/after vatican tours 🍝 recommended relaxed dinner options near hearth hotel la locanda di pietro address: via sebastiano veniero, 28/c, 00192 roma rm, italy recommended for: traditional roman pasta dishes comfortable sit-down atmosphere great option after long travel day very close to vatican museums area reservations for 6:30pm">
+      <div class="card-head">
+        <div class="date-icon">✈️</div>
+        <div>
+          <div class="category">Travel</div>
+          <h2>May 22, 2026 – Arrival in Rome</h2>
+          <div class="pills"><span class="pill"><b>Phone</b> +39 06 39375373</span><span class="pill"><b>Address</b> Via Sebastiano Veniero, 28/C, 00192 Roma RM, Italy</span></div>
+        </div>
+      </div>
+      <div class="card-body"><p>Hotel:<br>Hearth Hotel<br>Via Santamaura 2<br>00192 Rome, Italy<br>Phone: <a href="tel:+">+39 06 39375373</a></p><p>How EES Works at FCO Passport Control</p><p>The Pre-Registration Kiosks: Before you reach the actual border police booths or E-Gates, you will see a row of dedicated digital EES self-service kiosks.</p><p>Scan and Register: At the kiosk, you will scan your biometric passport. If it is your first time entering Europe since the system went live, the machine will take a digital photo of your face and scan your fingerprints.</p><p>Proceed to the Gate: Once the kiosk successfully validates your data (usually showing a green checkmark), you will be directed straight into the electronic passport control lanes (E-Gates).</p><p>Final Match: At the E-Gate, you will scan your passport one more time to match your live face and prints to the data you just entered at the kiosk, allowing you to pass through. [1, 2, 3, 4, 5]</p><p>Key Tips for a Smooth Process</p><p>Press Firmly: Travelers at FCO frequently report that the fingerprint scanners require you to press down very firmly to register properly. If the machine fails to read your prints, you will be redirected to a slower, manual line.</p><p>No More Stamps: The EES has completely replaced physical ink passport stamps. Your arrival date is now tracked 100% digitally to monitor the 90-day Schengen tourist limit.</p><p>Airport Flexibility: Under EU rules, if the airport experiences massive queues, border authorities are legally permitted to temporarily pause the kiosk registration step and wave travelers through manual passport checks to keep lines moving. If the kiosks are roped off when you land, simply follow airport staff instructions directly to the officers. [1, 2, 3, 4, 5, 6, 7, 8]</p><p>Take a white official taxi from the airport to the Hearth Hotel<br><br>Check-in begins: 2:00 PM<br>24-hour reception available<br><br>Airport Transfer:<br>Text/call hotel if needed regarding delays.<br>Hotel-arranged transfer recommended.<br><br>Transfer Rates:<br>• 1–2 people: €77 daytime / €87 nighttime<br>• Mercedes vehicle with luggage included<br><br>Recommended Timeline:<br>• 7:55 AM – Land at FCO<br>• 8:00–9:00 AM – Immigration &amp; baggage claim<br>• 9:00–10:00 AM – Transfer to hotel<br>• If room unavailable, leave luggage at reception<br><br>Tips:<br>• Stay hydrated after overnight flight<br>• Keep first day light and flexible<br>• Vatican Museums are steps from hotel</p><p>Lunch Options</p><p>🍕 Best Quick Roman Pizza</p><p>Forno Feliziani</p><p>Pizza restaurant</p><p>📍 Via Candia, 61</p><p>🚶 ~3–5 minute walk</p><p>Roman-style pizza by the slice</p><p>Great for:</p><p>Quick lunch</p><p>Cheap dinner</p><p>Grab-and-go snacks</p><p>Excellent first-day/easy-tour-day option.</p><p>🥪 Best Sandwich Shops</p><p>200 Gradi</p><p>Sandwich shop</p><p>Famous Roman panini shop</p><p>Near Vatican entrance area</p><p>Fresh ingredients + fast service</p><p>Great before/after Vatican tours</p><p>🍝 Recommended Relaxed Dinner Options Near Hearth Hotel</p><p>La Locanda di Pietro</p><p>Address: Via Sebastiano Veniero, 28/C, 00192 Roma RM, Italy</p><p>Recommended for:</p><p>Traditional Roman pasta dishes</p><p>Comfortable sit-down atmosphere</p><p>Great option after long travel day</p><p>Very close to Vatican Museums area</p><p>Reservations for 6:30pm</p></div>
+      <div class="card-actions">
+        <button class="small-btn" onclick="copySection('day-3-may-22-2026-arrival-in-rome')">Copy day</button>
+        <button class="small-btn" onclick="printSection('day-3-may-22-2026-arrival-in-rome')">Print day</button>
+      </div>
+    </article>
+    <article id="day-4-may-23-2026-rome-in-a-day-tour" class="card itinerary-card" data-category="Hotel" data-search="may 23, 2026 – rome in a day tour tour: rome in a day tour with colosseum &amp; vatican museums
+start time: 8:45 am
+duration: 7 hours
+
+meeting point:
+outside caffé vaticano near vatican museums entrance
+
+walking distance from hearth hotel:
+1–3 minutes
+
+morning timeline:
+• 7:00 am – wake up
+• 7:15–7:45 am – breakfast
+• 8:20 am – leave hotel
+• 8:25–8:30 am – arrive meeting point
+• 8:45 am – tour begins
+
+tour highlights:
+• skip-the-line vatican museums
+• sistine chapel
+• scenic transfer into rome center
+• piazza navona
+• pantheon exterior
+• trevi fountain
+• lunch break
+• roman forum
+• palatine hill
+• skip-the-line colosseum
+
+estimated tour end:
+~3:45–4:00 pm near the colosseum
+
+tips:
+• wear comfortable walking shoes
+• bring water, id/passport, sunscreen
+• expect security screening at vatican dinner: il segreto address: via candia, 71, 00192 roma rm, italy recommended for: authentic roman cuisine relaxed first-night dinner excellent wine selection easy walk from hotel">
+      <div class="card-head">
+        <div class="date-icon">🏨</div>
+        <div>
+          <div class="category">Hotel</div>
+          <h2>May 23, 2026 – Rome in a Day Tour</h2>
+          <div class="pills"><span class="pill"><b>Start Time</b> 8:45 AM</span><span class="pill"><b>Duration</b> 7 hours</span><span class="pill"><b>Dinner</b> Il Segreto</span><span class="pill"><b>Address</b> Via Candia, 71, 00192 Roma RM, Italy</span></div>
+        </div>
+      </div>
+      <div class="card-body"><p>Tour: Rome in a Day Tour with Colosseum &amp; Vatican Museums<br>Start Time: 8:45 AM<br>Duration: 7 hours<br><br>Meeting Point:<br>Outside Caffé Vaticano near Vatican Museums entrance<br><br>Walking Distance from Hearth Hotel:<br>1–3 minutes<br><br>Morning Timeline:<br>• 7:00 AM – Wake up<br>• 7:15–7:45 AM – Breakfast<br>• 8:20 AM – Leave hotel<br>• 8:25–8:30 AM – Arrive meeting point<br>• 8:45 AM – Tour begins<br><br>Tour Highlights:<br>• Skip-the-line Vatican Museums<br>• Sistine Chapel<br>• Scenic transfer into Rome center<br>• Piazza Navona<br>• Pantheon exterior<br>• Trevi Fountain<br>• Lunch break<br>• Roman Forum<br>• Palatine Hill<br>• Skip-the-line Colosseum<br><br>Estimated Tour End:<br>~3:45–4:00 PM near the Colosseum<br><br>Tips:<br>• Wear comfortable walking shoes<br>• Bring water, ID/passport, sunscreen<br>• Expect security screening at Vatican</p><p>Dinner:</p><p>Il Segreto</p><p>Address: Via Candia, 71, 00192 Roma RM, Italy</p><p>Recommended for:</p><p>Authentic Roman cuisine</p><p>Relaxed first-night dinner</p><p>Excellent wine selection</p><p>Easy walk from hotel</p></div>
+      <div class="card-actions">
+        <button class="small-btn" onclick="copySection('day-4-may-23-2026-rome-in-a-day-tour')">Copy day</button>
+        <button class="small-btn" onclick="printSection('day-4-may-23-2026-rome-in-a-day-tour')">Print day</button>
+      </div>
+    </article>
+    <article id="day-5-may-24-2026-catacombs-capuchin-crypts-tour" class="card itinerary-card" data-category="Hotel" data-search="may 24, 2026 – catacombs &amp; capuchin crypts tour tour: rome catacombs tour and capuchin crypts with transportation
+booking number: 981759
+start time: 2:50 pm
+duration: 3 hours 30 minutes
+
+meeting point:
+piazza barberini – fontana del tritone
+
+transportation:
+taxi from hearth hotel recommended
+travel time: ~8–12 minutes
+
+recommended timeline:
+• 1:30–1:40 pm – leave hotel
+• 1:50 pm – arrive near piazza barberini
+• 1:55–2:25 pm – relaxed lunch or coffee nearby
+• 2:30–2:35 pm – walk to meeting point
+• 2:50 pm – tour begins
+• ~6:20 pm – tour ends
+
+tour highlights:
+• capuchin bone crypts
+• appian way
+• aurelian walls
+• catacombs of st. callixtus or st. sebastian
+
+tips:
+• dress modestly (knees and shoulders covered)
+• catacombs are cool underground – bring light layer
+• uneven surfaces and stairs dinner reservations: 7:00pm- signorvino roma 📍 piazza barberini, 12 00187 rome (roma rm), italy 📞 phone: +39 06 4201 1832">
+      <div class="card-head">
+        <div class="date-icon">🏨</div>
+        <div>
+          <div class="category">Hotel</div>
+          <h2>May 24, 2026 – Catacombs &amp; Capuchin Crypts Tour</h2>
+          <div class="pills"><span class="pill"><b>Start Time</b> 2:50 PM</span><span class="pill"><b>Duration</b> 3 hours 30 minutes</span><span class="pill"><b>Phone</b> +39 06 4201 1832</span></div>
+        </div>
+      </div>
+      <div class="card-body"><p>Tour: Rome Catacombs Tour and Capuchin Crypts with Transportation<br>Booking Number: 981759<br>Start Time: 2:50 PM<br>Duration: 3 hours 30 minutes<br><br>Meeting Point:<br>Piazza Barberini – Fontana del Tritone<br><br>Transportation:<br>Taxi from Hearth Hotel recommended<br>Travel Time: ~8–12 minutes<br><br>Recommended Timeline:<br>• 1:30–1:40 PM – Leave hotel<br>• 1:50 PM – Arrive near Piazza Barberini<br>• 1:55–2:25 PM – Relaxed lunch or coffee nearby<br>• 2:30–2:35 PM – Walk to meeting point<br>• 2:50 PM – Tour begins<br>• ~6:20 PM – Tour ends<br><br>Tour Highlights:<br>• Capuchin bone crypts<br>• Appian Way<br>• Aurelian Walls<br>• Catacombs of St. Callixtus or St. Sebastian<br><br>Tips:<br>• Dress modestly (knees and shoulders covered)<br>• Catacombs are cool underground – bring light layer<br>• Uneven surfaces and stairs</p><p>Dinner Reservations:</p><p>7:00pm- Signorvino Roma</p><p>📍 Piazza Barberini, 12</p><p>00187 Rome (Roma RM), Italy</p><p>📞 Phone: <a href="tel:+">+39 06 4201 1832</a></p></div>
+      <div class="card-actions">
+        <button class="small-btn" onclick="copySection('day-5-may-24-2026-catacombs-capuchin-crypts-tour')">Copy day</button>
+        <button class="small-btn" onclick="printSection('day-5-may-24-2026-catacombs-capuchin-crypts-tour')">Print day</button>
+      </div>
+    </article>
+    <article id="day-6-may-25-2026-cruise-embarkation-day-day-1-of-cruise" class="card itinerary-card" data-category="Hotel" data-search="may 25, 2026 – cruise embarkation day (day 1 of cruise) cruise ship:
+royal caribbean – brilliance of the seas
+
+port:
+civitavecchia cruise port
+
+ship check-in:
+12:00 pm
+
+transportation:
+private transfer recommended
+travel time from rome: 60–75 minutes
+
+morning timeline:
+• 7:30–8:30 am – breakfast
+• 8:30–9:30 am – final packing/check-out
+• 9:45–10:00 am – depart hotel
+• 11:15 am – arrive at port
+• 12:00 pm – check-in opens
+
+embarkation tips:
+• keep valuables and medications in carry-on
+• luggage delivered separately to cabin
+• cabins may not be ready immediately
+• attend mandatory safety drill dinner: 7:00pm, my time dining">
+      <div class="card-head">
+        <div class="date-icon">🏨</div>
+        <div>
+          <div class="category">Hotel</div>
+          <h2>May 25, 2026 – Cruise Embarkation Day (Day 1 of Cruise)</h2>
+          <div class="pills"><span class="pill"><b>Dinner</b> 7:00pm, My Time Dining</span><span class="pill"><b>Check-in</b> 12:00 PM</span></div>
+        </div>
+      </div>
+      <div class="card-body"><p>Cruise Ship:<br>Royal Caribbean – Brilliance of the Seas<br><br>Port:<br>Civitavecchia Cruise Port<br><br>Ship Check-in:<br>12:00 PM<br><br>Transportation:<br>Private transfer recommended<br>Travel Time from Rome: 60–75 minutes<br><br>Morning Timeline:<br>• 7:30–8:30 AM – Breakfast<br>• 8:30–9:30 AM – Final packing/check-out<br>• 9:45–10:00 AM – Depart hotel<br>• 11:15 AM – Arrive at port<br>• 12:00 PM – Check-in opens<br><br>Embarkation Tips:<br>• Keep valuables and medications in carry-on<br>• Luggage delivered separately to cabin<br>• Cabins may not be ready immediately<br>• Attend mandatory safety drill</p><p>Dinner: 7:00pm, My Time Dining</p></div>
+      <div class="card-actions">
+        <button class="small-btn" onclick="copySection('day-6-may-25-2026-cruise-embarkation-day-day-1-of-cruise')">Copy day</button>
+        <button class="small-btn" onclick="printSection('day-6-may-25-2026-cruise-embarkation-day-day-1-of-cruise')">Print day</button>
+      </div>
+    </article>
+    <article id="day-7-may-26-2026-naples-italy-day-2-of-cruise" class="card itinerary-card" data-category="Dining" data-search="may 26, 2026 – naples, italy (day 2 of cruise) no excursion booked.
+
+walkable attractions from port: castel nuovo
+ piazza del plebiscito
+royal palace of naples-do not need to buy tickets in advance. galleria umberto i-shopping area and food court naples waterfront promenade basilica of san francesco di paola-free tips:
+• stay aware of time and ship departure
+• wear comfortable walking shoes dinner: 5:30pm, chops grille">
+      <div class="card-head">
+        <div class="date-icon">🚢</div>
+        <div>
+          <div class="category">Dining</div>
+          <h2>May 26, 2026 – Naples, Italy (Day 2 of Cruise)</h2>
+          <div class="pills"><span class="pill"><b>Dinner</b> 5:30pm, Chops Grille</span></div>
+        </div>
+      </div>
+      <div class="card-body"><p>No excursion booked.<br><br>Walkable Attractions from Port:</p><p>Castel Nuovo<br> Piazza del Plebiscito<br>Royal Palace of Naples-Do not need to buy tickets in advance.</p><p>Galleria Umberto I-Shopping area and food court</p><p>Naples waterfront promenade</p><p>Basilica of San Francesco di Paola-Free</p><p>Tips:<br>• Stay aware of time and ship departure<br>• Wear comfortable walking shoes</p><p>Dinner: 5:30pm, Chops Grille</p></div>
+      <div class="card-actions">
+        <button class="small-btn" onclick="copySection('day-7-may-26-2026-naples-italy-day-2-of-cruise')">Copy day</button>
+        <button class="small-btn" onclick="printSection('day-7-may-26-2026-naples-italy-day-2-of-cruise')">Print day</button>
+      </div>
+    </article>
+    <article id="day-8-may-27-2026-sicily-messina-italy-day-3-of-cruise" class="card itinerary-card" data-category="Dining" data-search="may 27, 2026 – sicily (messina, italy) (day 3 of cruise) excursion: best of sicily – small group
+start time: 8:30 am
+duration: 7 hours 30 minutes
+estimated end: ~4:00 pm
+
+highlights:
+• mount etna &amp; silvestri craters
+• scenic vineyards/orchards
+• sicilian cannoli stop
+• taormina free time
+
+physical considerations:
+• uneven volcanic terrain
+• high altitude (~6,400 ft)
+• cobblestones and inclines
+
+important:
+guests missing return bus must return to ship at own expense.
+
+bring:
+• sturdy walking shoes
+• water bottle
+• sunscreen
+• light jacket dinner: 7:15pm, my time dining">
+      <div class="card-head">
+        <div class="date-icon">🚢</div>
+        <div>
+          <div class="category">Dining</div>
+          <h2>May 27, 2026 – Sicily (Messina, Italy) (Day 3 of Cruise)</h2>
+          <div class="pills"><span class="pill"><b>Start Time</b> 8:30 AM</span><span class="pill"><b>Duration</b> 7 hours 30 minutes</span><span class="pill"><b>Estimated End</b> ~4:00 PM</span><span class="pill"><b>Dinner</b> 7:15pm, My Time Dining</span></div>
+        </div>
+      </div>
+      <div class="card-body"><p>Excursion: Best of Sicily – Small Group<br>Start Time: 8:30 AM<br>Duration: 7 hours 30 minutes<br>Estimated End: ~4:00 PM<br><br>Highlights:<br>• Mount Etna &amp; Silvestri Craters<br>• Scenic vineyards/orchards<br>• Sicilian cannoli stop<br>• Taormina free time<br><br>Physical Considerations:<br>• Uneven volcanic terrain<br>• High altitude (~6,400 ft)<br>• Cobblestones and inclines<br><br>Important:<br>Guests missing return bus must return to ship at own expense.<br><br>Bring:<br>• Sturdy walking shoes<br>• Water bottle<br>• Sunscreen<br>• Light jacket</p><p>Dinner: 7:15pm, My Time Dining</p></div>
+      <div class="card-actions">
+        <button class="small-btn" onclick="copySection('day-8-may-27-2026-sicily-messina-italy-day-3-of-cruise')">Copy day</button>
+        <button class="small-btn" onclick="printSection('day-8-may-27-2026-sicily-messina-italy-day-3-of-cruise')">Print day</button>
+      </div>
+    </article>
+    <article id="day-9-may-30-2026-cruising-day-4-of-cruise" class="card itinerary-card" data-category="Dining" data-search="may 30, 2026-cruising (day 4 of cruise) dinner: 5:30pm, chops grille">
+      <div class="card-head">
+        <div class="date-icon">🚢</div>
+        <div>
+          <div class="category">Dining</div>
+          <h2>May 30, 2026-Cruising (Day 4 of Cruise)</h2>
+          <div class="pills"><span class="pill"><b>Dinner</b> 5:30pm, Chops Grille</span></div>
+        </div>
+      </div>
+      <div class="card-body"><p>Dinner: 5:30pm, Chops Grille</p></div>
+      <div class="card-actions">
+        <button class="small-btn" onclick="copySection('day-9-may-30-2026-cruising-day-4-of-cruise')">Copy day</button>
+        <button class="small-btn" onclick="printSection('day-9-may-30-2026-cruising-day-4-of-cruise')">Print day</button>
+      </div>
+    </article>
+    <article id="day-10-may-29-2026-santorini-greece-day-5-of-cruise" class="card itinerary-card" data-category="Dining" data-search="may 29, 2026 – santorini, greece (day 5 of cruise) excursion: best of santorini
+start time: 8:30 am
+duration: 8 hours 45 minutes
+estimated end: ~5:15 pm
+
+important:
+tender port – ship anchors offshore.
+
+tour highlights:
+• akrotiri archaeological site
+• santorini winery with wine tasting
+• oia village
+• greek lunch &amp; folkloric show
+• fira town
+
+morning timeline:
+• 6:00–6:30 am – wake up
+• 7:30 am – tender meeting area
+• 8:30 am – tour begins
+
+tips:
+• heavy crowds expected
+• comfortable shoes essential
+• cable car may be required depending on conditions dinner: 7:00pm, my time dining">
+      <div class="card-head">
+        <div class="date-icon">🚢</div>
+        <div>
+          <div class="category">Dining</div>
+          <h2>May 29, 2026 – Santorini, Greece (Day 5 of Cruise)</h2>
+          <div class="pills"><span class="pill"><b>Start Time</b> 8:30 AM</span><span class="pill"><b>Duration</b> 8 hours 45 minutes</span><span class="pill"><b>Estimated End</b> ~5:15 PM</span><span class="pill"><b>Dinner</b> 7:00pm, My Time Dining</span></div>
+        </div>
+      </div>
+      <div class="card-body"><p>Excursion: Best of Santorini<br>Start Time: 8:30 AM<br>Duration: 8 hours 45 minutes<br>Estimated End: ~5:15 PM<br><br>Important:<br>Tender port – ship anchors offshore.<br><br>Tour Highlights:<br>• Akrotiri archaeological site<br>• Santorini winery with wine tasting<br>• Oia village<br>• Greek lunch &amp; folkloric show<br>• Fira town<br><br>Morning Timeline:<br>• 6:00–6:30 AM – Wake up<br>• 7:30 AM – Tender meeting area<br>• 8:30 AM – Tour begins<br><br>Tips:<br>• Heavy crowds expected<br>• Comfortable shoes essential<br>• Cable car may be required depending on conditions</p><p>Dinner: 7:00pm, My Time Dining</p></div>
+      <div class="card-actions">
+        <button class="small-btn" onclick="copySection('day-10-may-29-2026-santorini-greece-day-5-of-cruise')">Copy day</button>
+        <button class="small-btn" onclick="printSection('day-10-may-29-2026-santorini-greece-day-5-of-cruise')">Print day</button>
+      </div>
+    </article>
+    <article id="day-11-may-30-2026-ephesus-kusadasi-turkey-day-6-of-cruise" class="card itinerary-card" data-category="Dining" data-search="may 30, 2026 – ephesus (kusadasi, turkey) (day 6 of cruise) excursion: biblical ephesus
+start time: 9:30 am
+duration: 8 hours
+estimated end: ~5:30 pm
+
+tour highlights:
+• house of virgin mary
+• private interdenominational mass
+• ancient ephesus ruins
+• church of mary
+• biblical-inspired lunch
+• basilica of st. john
+
+physical considerations:
+• 2.6 miles walking
+• uneven/slippery marble
+• 124 steps and inclines
+
+dress code:
+• no exposed shoulders or knees
+• no tank tops or shorts
+
+important:
+do not drink spring water at virgin mary site. dinner: 7:00pm, my time dining">
+      <div class="card-head">
+        <div class="date-icon">🚢</div>
+        <div>
+          <div class="category">Dining</div>
+          <h2>May 30, 2026 – Ephesus (Kusadasi, Turkey) (Day 6 of Cruise)</h2>
+          <div class="pills"><span class="pill"><b>Start Time</b> 9:30 AM</span><span class="pill"><b>Duration</b> 8 hours</span><span class="pill"><b>Estimated End</b> ~5:30 PM</span><span class="pill"><b>Dinner</b> 7:00pm, My Time Dining</span></div>
+        </div>
+      </div>
+      <div class="card-body"><p>Excursion: Biblical Ephesus<br>Start Time: 9:30 AM<br>Duration: 8 hours<br>Estimated End: ~5:30 PM<br><br>Tour Highlights:<br>• House of Virgin Mary<br>• Private interdenominational mass<br>• Ancient Ephesus ruins<br>• Church of Mary<br>• Biblical-inspired lunch<br>• Basilica of St. John<br><br>Physical Considerations:<br>• 2.6 miles walking<br>• Uneven/slippery marble<br>• 124 steps and inclines<br><br>Dress Code:<br>• No exposed shoulders or knees<br>• No tank tops or shorts<br><br>Important:<br>Do NOT drink spring water at Virgin Mary site.</p><p>Dinner: 7:00pm, My Time Dining</p></div>
+      <div class="card-actions">
+        <button class="small-btn" onclick="copySection('day-11-may-30-2026-ephesus-kusadasi-turkey-day-6-of-cruise')">Copy day</button>
+        <button class="small-btn" onclick="printSection('day-11-may-30-2026-ephesus-kusadasi-turkey-day-6-of-cruise')">Print day</button>
+      </div>
+    </article>
+    <article id="day-12-may-31-2026-mykonos-greece" class="card itinerary-card" data-category="Dining" data-search="may 31, 2026 – mykonos, greece excursion: best of mykonos
+start time: 8:00 am
+duration: 7 hours 30 minutes
+estimated end: ~3:30–4:15 pm
+
+tour highlights:
+• ferry to delos island
+• terrace of the lions
+• ano mera village
+• panagia tourliani monastery
+• greek lunch with music and dancing
+• walking tour of mykonos town
+
+physical considerations:
+• approximately 3 miles walking
+• uneven terrain and inclines
+
+tips:
+• motion sickness precautions recommended
+• conservative attire required dinner: 6:00pm, giovannis table">
+      <div class="card-head">
+        <div class="date-icon">🇬🇷</div>
+        <div>
+          <div class="category">Dining</div>
+          <h2>May 31, 2026 – Mykonos, Greece</h2>
+          <div class="pills"><span class="pill"><b>Start Time</b> 8:00 AM</span><span class="pill"><b>Duration</b> 7 hours 30 minutes</span><span class="pill"><b>Estimated End</b> ~3:30–4:15 PM</span><span class="pill"><b>Dinner</b> 6:00pm, Giovannis Table</span></div>
+        </div>
+      </div>
+      <div class="card-body"><p>Excursion: Best of Mykonos<br>Start Time: 8:00 AM<br>Duration: 7 hours 30 minutes<br>Estimated End: ~3:30–4:15 PM<br><br>Tour Highlights:<br>• Ferry to Delos Island<br>• Terrace of the Lions<br>• Ano Mera village<br>• Panagia Tourliani Monastery<br>• Greek lunch with music and dancing<br>• Walking tour of Mykonos Town<br><br>Physical Considerations:<br>• Approximately 3 miles walking<br>• Uneven terrain and inclines<br><br>Tips:<br>• Motion sickness precautions recommended<br>• Conservative attire required</p><p>Dinner: 6:00pm, Giovannis Table</p></div>
+      <div class="card-actions">
+        <button class="small-btn" onclick="copySection('day-12-may-31-2026-mykonos-greece')">Copy day</button>
+        <button class="small-btn" onclick="printSection('day-12-may-31-2026-mykonos-greece')">Print day</button>
+      </div>
+    </article>
+    <article id="day-13-june-1-2026-athens-arrival" class="card itinerary-card" data-category="Hotel" data-search="june 1, 2026 – athens arrival disembarkation port:
+piraeus port, athens
+
+estimated disembarkation:
+8:00 am
+
+driver contact:
++30 6948720050
+text driver when ready for pickup.
+
+hotel:
+athens starlight hotel
+9 agathonos, athens 10551 greece
+
+stay:
+june 1 – june 5, 2026
+
+estimated transfer time:
+35–45 minutes
+
+check-in:
+3:00 pm tips:
+• request luggage storage if room unavailable
+• expect cruise disembarkation crowds 🏛️ plaka athens’ historic old neighborhood. free highlights: cobblestone streets historic houses shops churches cafés street musicians distance from hotel: 🚶 ~5–10 minutes this is one of the best free things to do in athens. dinner: efcharis restaurant 4.5 address: adrianou 49α, athina 105 55, greece 🚶 approximate walk from hotel: ~12–15 minutes mostly flat/easy walking located in: plaka/monastiraki area very pleasant evening walk through tourist areas">
+      <div class="card-head">
+        <div class="date-icon">🚢</div>
+        <div>
+          <div class="category">Hotel</div>
+          <h2>June 1, 2026 – Athens Arrival</h2>
+          <div class="pills"><span class="pill"><b>Dinner</b> Efcharis restaurant</span><span class="pill"><b>Check-in</b> 3:00 PM</span><span class="pill"><b>Address</b> Adrianou 49Α, Athina 105 55, Greece</span></div>
+        </div>
+      </div>
+      <div class="card-body"><p>Disembarkation Port:<br>Piraeus Port, Athens<br><br>Estimated Disembarkation:<br>8:00 AM<br><br>Driver Contact:<br><a href="tel:+">+30 6948720050</a><br>Text driver when ready for pickup.<br><br>Hotel:<br>Athens Starlight Hotel<br>9 Agathonos, Athens 10551 Greece<br><br>Stay:<br>June 1 – June 5, 2026<br><br>Estimated Transfer Time:<br>35–45 minutes<br><br>Check-in:<br>3:00 PM</p><p>Tips:<br>• Request luggage storage if room unavailable<br>• Expect cruise disembarkation crowds</p><p>🏛️ Plaka</p><p>Athens’ historic old neighborhood.</p><p>Free highlights:</p><p>Cobblestone streets</p><p>Historic houses</p><p>Shops</p><p>Churches</p><p>Cafés</p><p>Street musicians</p><p>Distance from hotel:</p><p>🚶 ~5–10 minutes</p><p>This is one of the best free things to do in Athens.</p><p>Dinner: Efcharis restaurant</p><p>4.5</p><p>Address: Adrianou 49Α, Athina 105 55, Greece</p><p>🚶 Approximate walk from hotel:</p><p>~12–15 minutes</p><p>Mostly flat/easy walking</p><p>Located in:</p><p>Plaka/Monastiraki area</p><p>Very pleasant evening walk through tourist areas</p></div>
+      <div class="card-actions">
+        <button class="small-btn" onclick="copySection('day-13-june-1-2026-athens-arrival')">Copy day</button>
+        <button class="small-btn" onclick="printSection('day-13-june-1-2026-athens-arrival')">Print day</button>
+      </div>
+    </article>
+    <article id="day-14-june-2-2026-delphi-arachova-day-trip" class="card itinerary-card" data-category="Hotel" data-search="june 2, 2026 – delphi &amp; arachova day trip start time: 8:20 am
+duration: 11 hours
+estimated end: ~7:20 pm
+
+meeting point:
+near acropoli metro station
+
+transportation from hotel:
+taxi/uber recommended
+travel time: 5–10 minutes
+
+highlights:
+• delphi archaeological site
+• temple of apollo
+• delphi museum
+• mountain village of arachova
+
+tips:
+• bring water, sunscreen, comfortable shoes
+• long bus ride day
+• taxi back to hotel recommended after tour dinner: arcadia restaurant greek restaurant very popular tourist-friendly greek restaurant broad menu comfortable after a long day trip excellent location directly near acropolis area 📍 makrigianni 23-27, athina 117 42, greece 🚶 ~2–3 minute walk from metro">
+      <div class="card-head">
+        <div class="date-icon">🏛️</div>
+        <div>
+          <div class="category">Hotel</div>
+          <h2>June 2, 2026 – Delphi &amp; Arachova Day Trip</h2>
+          <div class="pills"><span class="pill"><b>Duration</b> 11 hours</span><span class="pill"><b>Estimated End</b> ~7:20 PM</span><span class="pill"><b>Dinner</b> ARCADIA RESTAURANT</span></div>
+        </div>
+      </div>
+      <div class="card-body"><p>Start Time: 8:20 AM<br>Duration: 11 hours<br>Estimated End: ~7:20 PM<br><br>Meeting Point:<br>Near Acropoli Metro Station<br><br>Transportation from Hotel:<br>Taxi/Uber recommended<br>Travel Time: 5–10 minutes<br><br>Highlights:<br>• Delphi archaeological site<br>• Temple of Apollo<br>• Delphi Museum<br>• Mountain village of Arachova<br><br>Tips:<br>• Bring water, sunscreen, comfortable shoes<br>• Long bus ride day<br>• Taxi back to hotel recommended after tour</p><p>Dinner:</p><p>ARCADIA RESTAURANT</p><p>Greek restaurant</p><p>Very popular tourist-friendly Greek restaurant</p><p>Broad menu</p><p>Comfortable after a long day trip</p><p>Excellent location directly near Acropolis area</p><p>📍 Makrigianni 23-27, Athina 117 42, Greece</p><p>🚶 ~2–3 minute walk from metro</p></div>
+      <div class="card-actions">
+        <button class="small-btn" onclick="copySection('day-14-june-2-2026-delphi-arachova-day-trip')">Copy day</button>
+        <button class="small-btn" onclick="printSection('day-14-june-2-2026-delphi-arachova-day-trip')">Print day</button>
+      </div>
+    </article>
+    <article id="day-15-june-3-2026-acropolis-parthenon-tour" class="card itinerary-card" data-category="Hotel" data-search="june 3, 2026 – acropolis &amp; parthenon tour tour: skip-the-line acropolis &amp; parthenon tour
+start time: 9:00 am
+duration: 4 hours
+estimated end: ~1:00 pm
+
+meeting point:
+near acropoli metro station
+
+ending point:
+leof. vasilisis amalias 54
+athens 10558 greece
+
+transportation:
+taxi from hotel recommended
+travel time: 5–10 minutes
+
+tour highlights:
+• acropolis
+• parthenon
+• erechtheion
+• temple of athena nike
+
+tips:
+• marble can be slippery
+• bring water, sunscreen, non-slip shoes athens national gardens why it’s worth visiting: shaded walking paths quiet escape from crowds small ponds and gardens great rest stop after sightseeing distance from hotel: 🚶 ~10–15 minute walk excellent for: morning walks relaxing after delphi/acropolis tours cooling off during the day it’s free. dinner: hill athens restaurant mediterranean-style menu excellent salads and lighter greek dishes beautiful outdoor atmosphere near acropolis walking area good for: seafood grilled vegetables lighter evening meals very nice if you want: healthier dinner scenic setting relaxed evening 📍 apostolou pavlou 27 thissio, athens 118 51, greece 📞 phone: +30 210 346 9077">
+      <div class="card-head">
+        <div class="date-icon">🏛️</div>
+        <div>
+          <div class="category">Hotel</div>
+          <h2>June 3, 2026 – Acropolis &amp; Parthenon Tour</h2>
+          <div class="pills"><span class="pill"><b>Start Time</b> 9:00 AM</span><span class="pill"><b>Duration</b> 4 hours</span><span class="pill"><b>Estimated End</b> ~1:00 PM</span><span class="pill"><b>Dinner</b> Hill Athens Restaurant</span><span class="pill"><b>Phone</b> +30 210 346 9077</span></div>
+        </div>
+      </div>
+      <div class="card-body"><p>Tour: Skip-the-Line Acropolis &amp; Parthenon Tour<br>Start Time: 9:00 AM<br>Duration: 4 hours<br>Estimated End: ~1:00 PM<br><br>Meeting Point:<br>Near Acropoli Metro Station<br><br>Ending Point:<br>Leof. Vasilisis Amalias 54<br>Athens 10558 Greece<br><br>Transportation:<br>Taxi from hotel recommended<br>Travel Time: 5–10 minutes<br><br>Tour Highlights:<br>• Acropolis<br>• Parthenon<br>• Erechtheion<br>• Temple of Athena Nike<br><br>Tips:<br>• Marble can be slippery<br>• Bring water, sunscreen, non-slip shoes</p><p>Athens National Gardens</p><p>Why it’s worth visiting:</p><p>Shaded walking paths</p><p>Quiet escape from crowds</p><p>Small ponds and gardens</p><p>Great rest stop after sightseeing</p><p>Distance from hotel:</p><p>🚶 ~10–15 minute walk</p><p>Excellent for:</p><p>Morning walks</p><p>Relaxing after Delphi/Acropolis tours</p><p>Cooling off during the day</p><p>It’s free.</p><p>Dinner:</p><p>Hill Athens Restaurant</p><p>Mediterranean-style menu</p><p>Excellent salads and lighter Greek dishes</p><p>Beautiful outdoor atmosphere</p><p>Near Acropolis walking area</p><p>Good for:</p><p>seafood</p><p>grilled vegetables</p><p>lighter evening meals</p><p>Very nice if you want:</p><p>healthier dinner</p><p>scenic setting</p><p>relaxed evening</p><p>📍 Apostolou Pavlou 27</p><p>Thissio, Athens 118 51, Greece</p><p>📞 Phone: <a href="tel:+">+30 210 346 9077</a></p></div>
+      <div class="card-actions">
+        <button class="small-btn" onclick="copySection('day-15-june-3-2026-acropolis-parthenon-tour')">Copy day</button>
+        <button class="small-btn" onclick="printSection('day-15-june-3-2026-acropolis-parthenon-tour')">Print day</button>
+      </div>
+    </article>
+    <article id="day-16-june-4-2026-athens-to-chicago" class="card itinerary-card" data-category="Travel" data-search="june 4, 2026 – athens to chicago flight:
+finnair ay3841 (operated by american airlines)
+
+confirmation codes:
+• finnair: bps8pb
+• capital one travel: h-gxeseq
+
+departure:
+11:05 am – athens international airport (ath)
+
+arrival:
+3:00 pm – chicago o&#x27;hare international airport (ord)
+
+recommended timeline:
+• 5:45–6:15 am – wake up
+• 7:00 am – depart hotel
+• 7:45–8:00 am – arrive airport
+
+tips:
+• international security/passport lines may be long
+• keep domestic boarding pass ready for chicago connection
+check into wyndam at chicago o’hare 📍 address: 1450 e touhy avenue des plaines, il 60018 📞 phone: +1 (888) 595-9874 local: +1 (847) 296-8866 helpful details for your itinerary: about 2 miles from ord airport free airport shuttle service near allstate arena and rosemont area 24-hour front desk">
+      <div class="card-head">
+        <div class="date-icon">✈️</div>
+        <div>
+          <div class="category">Travel</div>
+          <h2>June 4, 2026 – Athens to Chicago</h2>
+          <div class="pills"><span class="pill"><b>Departure</b> 11:05 AM – Athens International Airport (ATH)</span><span class="pill"><b>Arrival</b> 3:00 PM – Chicago O&#x27;Hare International Airport (ORD)</span><span class="pill"><b>Phone</b> +1 (888) 595-9874</span><span class="pill"><b>Address</b> 1450 E Touhy Avenue</span></div>
+        </div>
+      </div>
+      <div class="card-body"><p>Flight:<br>Finnair AY3841 (operated by American Airlines)<br><br>Confirmation Codes:<br>• Finnair: BPS8PB<br>• Capital One Travel: H-GXESEQ<br><br>Departure:<br>11:05 AM – Athens International Airport (ATH)<br><br>Arrival:<br>3:00 PM – Chicago O&#x27;Hare International Airport (ORD)<br><br>Recommended Timeline:<br>• 5:45–6:15 AM – Wake up<br>• 7:00 AM – Depart hotel<br>• 7:45–8:00 AM – Arrive airport<br><br>Tips:<br>• International security/passport lines may be long<br>• Keep domestic boarding pass ready for Chicago connection<br>Check into Wyndam at Chicago O’Hare</p><p>📍 Address:</p><p>1450 E Touhy Avenue</p><p>Des Plaines, IL 60018</p><p>📞 Phone:</p><p><a href="tel:+">+1 (888) 595-9874</a></p><p>Local: <a href="tel:+">+1 (847) 296-8866</a></p><p>Helpful details for your itinerary:</p><p>About 2 miles from ORD Airport</p><p>Free airport shuttle service</p><p>Near Allstate Arena and Rosemont area</p><p>24-hour front desk</p></div>
+      <div class="card-actions">
+        <button class="small-btn" onclick="copySection('day-16-june-4-2026-athens-to-chicago')">Copy day</button>
+        <button class="small-btn" onclick="printSection('day-16-june-4-2026-athens-to-chicago')">Print day</button>
+      </div>
+    </article>
+    <article id="day-17-june-6-2026-chicago-to-sioux-city" class="card itinerary-card" data-category="Travel" data-search="june 6, 2026 – chicago to sioux city united airlines – flight 5021
+seats: 11c, 11d
+class: economy / coach (l)
+
+departure:
+4:00 pm – o&#x27;hare international airport (ord)
+terminal 2
+
+arrival:
+5:54 pm – sioux gateway airport (sux)
+
+flight duration:
+1 hour 54 minutes
+
+tips:
+• allow time for customs and baggage re-check
+• stay hydrated after long-haul travel">
+      <div class="card-head">
+        <div class="date-icon">✈️</div>
+        <div>
+          <div class="category">Travel</div>
+          <h2>June 6, 2026 – Chicago to Sioux City</h2>
+          <div class="pills"><span class="pill"><b>Duration</b> 1 hour 54 minutes</span><span class="pill"><b>Departure</b> 4:00 PM – O&#x27;Hare International Airport (ORD)</span><span class="pill"><b>Arrival</b> 5:54 PM – Sioux Gateway Airport (SUX)</span></div>
+        </div>
+      </div>
+      <div class="card-body"><p>United Airlines – Flight 5021<br>Seats: 11C, 11D<br>Class: Economy / Coach (L)<br><br>Departure:<br>4:00 PM – O&#x27;Hare International Airport (ORD)<br>Terminal 2<br><br>Arrival:<br>5:54 PM – Sioux Gateway Airport (SUX)<br><br>Flight Duration:<br>1 hour 54 minutes<br><br>Tips:<br>• Allow time for customs and baggage re-check<br>• Stay hydrated after long-haul travel</p></div>
+      <div class="card-actions">
+        <button class="small-btn" onclick="copySection('day-17-june-6-2026-chicago-to-sioux-city')">Copy day</button>
+        <button class="small-btn" onclick="printSection('day-17-june-6-2026-chicago-to-sioux-city')">Print day</button>
+      </div>
+    </article><div id="noResults" class="card">No matching itinerary items found.</div></section>
+</main>
+<div class="fab-nav"><button onclick="prevDay()">← Prev</button><button onclick="window.scrollTo({top:0,behavior:'smooth'})">Top</button><button onclick="nextDay()">Next →</button></div>
+<div class="toast" id="toast">Copied</div>
+<script>
+let deferredPrompt;
+const installBtn = document.getElementById('installBtn');
+const installHelp = document.getElementById('installHelp');
+installBtn.addEventListener('click', async () => {
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    await deferredPrompt.userChoice;
+    deferredPrompt = null;
+    installBtn.textContent = 'Installed / Ready';
+  } else {
+    installHelp.style.display = installHelp.style.display === 'block' ? 'none' : 'block';
+  }
+});
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  installBtn.textContent = 'Install App';
+});
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(console.warn));
+}
+const search = document.getElementById('search');
+const cards = [...document.querySelectorAll('.itinerary-card')];
+const tabs = [...document.querySelectorAll('.day-tab')];
+const noResults = document.getElementById('noResults');
+let currentIndex = 0;
+search.addEventListener('input', () => {
+  const q = search.value.trim().toLowerCase();
+  let shown = 0;
+  cards.forEach(card => {
+    const hit = !q || card.dataset.search.includes(q);
+    card.classList.toggle('hidden', !hit);
+    if(hit) shown++;
+  });
+  noResults.style.display = shown ? 'none':'block';
+});
+tabs.forEach((tab,i)=>tab.addEventListener('click',()=>{currentIndex=i;activateTab();document.getElementById(tab.dataset.target).scrollIntoView({behavior:'smooth',block:'start'});}));
+function activateTab(){tabs.forEach((t,i)=>t.classList.toggle('active',i===currentIndex));}
+function prevDay(){currentIndex=Math.max(0,currentIndex-1);tabs[currentIndex].click();}
+function nextDay(){currentIndex=Math.min(tabs.length-1,currentIndex+1);tabs[currentIndex].click();}
+function showAll(){search.value='';cards.forEach(c=>c.classList.remove('hidden'));noResults.style.display='none';}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1600);}
+async function copySection(id){const s=document.getElementById(id);await navigator.clipboard.writeText(s.innerText);toast('Day copied');}
+function printSection(id){const section=document.getElementById(id);const w=window.open('','_blank');w.document.write('<html><head><title>'+section.querySelector('h2').innerText+'</title><style>body{font-family:Arial,sans-serif;line-height:1.5;padding:24px}button{display:none}</style></head><body>'+section.innerHTML+'</body></html>');w.document.close();w.print();}
+const checks=[...document.querySelectorAll('.checklist input')];
+checks.forEach(cb=>{const key='check-'+cb.dataset.item;cb.checked=localStorage.getItem(key)==='1';cb.addEventListener('change',()=>localStorage.setItem(key,cb.checked?'1':'0'));});
+function resetChecklist(){checks.forEach(cb=>{cb.checked=false;localStorage.removeItem('check-'+cb.dataset.item);});toast('Checklist reset');}
+activateTab();
+</script>
+</body>
+</html>
